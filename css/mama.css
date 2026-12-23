@@ -1,0 +1,207 @@
+
+/* =====================================
+   REGALO NAVIDEÑO PARA MAMÁ ❤️
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #100b08;
+    color: #fff5df;
+    font-family: Georgia, serif;
+}
+
+/* ESCENA CINEMATOGRÁFICA */
+
+.escena {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    animation: aparecer 1.5s ease;
+}
+
+.contenedor-imagen {
+    position: relative;
+    width: min(94vw, 850px);
+    margin: auto;
+    overflow: visible;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(255, 174, 55, .25);
+}
+
+.imagen-regalo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+/* BOTÓN NAVIDEÑO */
+
+.abrir-regalo {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    transform: translateX(-50%);
+    width: min(280px, 80%);
+    padding: 17px 20px;
+    background: linear-gradient(145deg, #8b1726, #4b0712);
+    color: #ffe9b0;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border: 2px solid #d9ad50;
+    border-radius: 50px;
+    box-shadow:
+        0 0 12px rgba(255, 193, 75, .6),
+        inset 0 2px 5px rgba(255,255,255,.15);
+    cursor: pointer;
+    z-index: 25;
+    animation: brilloRegalo 2s ease-in-out infinite alternate;
+}
+
+.abrir-regalo:hover {
+    background: linear-gradient(145deg, #a92335, #650c1b);
+}
+
+/* BRILLO DEL BOTÓN */
+
+@keyframes brilloRegalo {
+    from {
+        filter: drop-shadow(0 0 3px rgba(255, 215, 100, .4));
+    }
+    to {
+        filter: drop-shadow(0 0 15px rgba(255, 215, 100, .9));
+    }
+}
+
+/* TRANSICIÓN CINEMATOGRÁFICA */
+
+.escena.cerrando {
+    animation: cerrar 1.2s forwards;
+}
+
+@keyframes cerrar {
+    to {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* CARTA */
+
+.seccion-carta {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 18px;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top, #49301d, #100b08 70%);
+}
+
+.papel {
+    width: min(720px, 100%);
+    padding: 35px;
+    background: #fff6e6;
+    color: #49352b;
+    border: 3px double #c9a75c;
+    border-radius: 12px;
+    box-shadow: 0 0 45px rgba(255, 190, 90, .2);
+    line-height: 1.9;
+    animation: aparecer 1.5s ease;
+}
+
+.papel h1 {
+    color: #9b2635;
+    text-align: center;
+    font-size: clamp(25px, 5vw, 38px);
+}
+
+.separador {
+    text-align: center;
+    color: #b18a43;
+    font-size: 25px;
+    margin: 15px;
+}
+
+.firma {
+    text-align: center;
+    color: #9b2635;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+.final {
+    text-align: center;
+    font-size: 32px;
+    margin-top: 20px;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* NIEVE NAVIDEÑA */
+
+#nieve {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.copo {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: .85;
+    font-size: 14px;
+    animation: caer linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .escena {
+        padding: 8px;
+    }
+
+    .papel {
+        padding: 22px;
+    }
+}

@@ -1,0 +1,451 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(rgba(3, 18, 15, .72), rgba(3, 18, 15, .88)),
+        url("../assets/imagenes/fondo-navidad.webp.png"),
+        radial-gradient(ellipse at center, #24523b, #071b18 75%);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #f8edda;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* NIEVE */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.nieve {
+    position: absolute;
+    top: -15px;
+    color: #fff;
+    opacity: .75;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) translateX(35px);
+    }
+}
+
+/* PORTADA */
+
+.portada {
+    position: relative;
+    z-index: 3;
+
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 20px;
+    text-align: center;
+
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.portada.ocultar {
+    opacity: 0;
+    transform: scale(.94);
+    pointer-events: none;
+}
+
+.ornamento {
+    color: #e8c77f;
+    font-size: 30px;
+    letter-spacing: 12px;
+    margin-bottom: 22px;
+    animation: brillo 3s infinite alternate;
+}
+
+@keyframes brillo {
+    from {
+        opacity: .55;
+        text-shadow: 0 0 5px #e8c77f;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 25px #e8c77f;
+    }
+}
+
+.etiqueta {
+    color: #d9bd82;
+    font-size: 11px;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+    text-shadow: 0 5px 25px #000;
+}
+
+h1 span {
+    color: #e7c77f;
+    font-style: italic;
+}
+
+.separador {
+    color: #d6b56e;
+    font-size: 27px;
+    margin: 24px 0;
+}
+
+.descripcion {
+    max-width: 530px;
+    color: #e2d9c9;
+    font-size: 14px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+/* REGALO CENTRAL */
+
+.regalo {
+    position: relative;
+    width: 125px;
+    height: 115px;
+    margin: 45px 0 35px;
+
+    filter: drop-shadow(0 0 25px #d9b76b66);
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.regalo-caja {
+    position: absolute;
+    width: 110px;
+    height: 75px;
+    bottom: 0;
+    left: 7px;
+
+    background: linear-gradient(120deg, #9b1827, #5d101c);
+    border: 1px solid #d6b56e;
+    border-radius: 4px;
+}
+
+.regalo-tapa {
+    position: absolute;
+    width: 125px;
+    height: 22px;
+    top: 17px;
+    left: 0;
+
+    background: linear-gradient(120deg, #c52b3b, #801727);
+    border: 1px solid #e5c77e;
+    border-radius: 3px;
+    z-index: 2;
+}
+
+.regalo-lazo {
+    position: absolute;
+    top: 0;
+    left: 48px;
+    width: 30px;
+    height: 115px;
+
+    border-left: 7px solid #d6b56e;
+    border-right: 7px solid #d6b56e;
+    z-index: 3;
+}
+
+/* BOTÓN */
+
+.invitacion {
+    color: #d8c9a9;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 16px 27px;
+
+    background: linear-gradient(135deg, #e4c77e, #a77d3d);
+    color: #17251b;
+
+    border: 1px solid #f2dcaa;
+    border-radius: 40px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #d6b56e77;
+}
+
+/* SECCIÓN DE REGALOS */
+
+.seccion-regalos {
+    position: relative;
+    z-index: 3;
+
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 75px 20px 35px;
+    text-align: center;
+
+    opacity: 0;
+}
+
+.seccion-regalos.mostrar {
+    display: block;
+    animation: entradaRegalos 1.3s ease forwards;
+}
+
+@keyframes entradaRegalos {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.encabezado-regalos {
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.encabezado-regalos h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(38px, 7vw, 60px);
+    font-weight: 500;
+    line-height: 1.1;
+    text-shadow: 0 5px 20px #000;
+}
+
+.encabezado-regalos h2 span {
+    color: #e8c77f;
+    font-style: italic;
+}
+
+.descripcion-regalos {
+    max-width: 500px;
+    margin: 20px auto;
+    color: #e2d9c9;
+    font-size: 14px;
+    line-height: 1.9;
+    font-weight: 300;
+}
+
+/* TARJETAS */
+
+.contenedor-regalos {
+    width: min(100%, 950px);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-regalo {
+    position: relative;
+    min-height: 230px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px 15px;
+
+    text-decoration: none;
+    color: #f8edda;
+
+    background:
+        linear-gradient(145deg, rgba(29, 65, 48, .93), rgba(5, 25, 20, .96));
+
+    border: 1px solid rgba(214, 181, 110, .55);
+    border-radius: 16px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+
+    overflow: hidden;
+    transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+
+.tarjeta-regalo::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+
+    border: 1px solid rgba(214, 181, 110, .15);
+    border-radius: 11px;
+
+    pointer-events: none;
+}
+
+.tarjeta-regalo:hover {
+    transform: translateY(-9px);
+    border-color: #e8c77f;
+    box-shadow: 0 15px 40px rgba(214, 181, 110, .2);
+}
+
+.icono-regalo {
+    font-size: 38px;
+    margin-bottom: 13px;
+
+    filter: drop-shadow(0 0 10px rgba(232, 199, 127, .25));
+    transition: transform .4s ease;
+}
+
+.tarjeta-regalo:hover .icono-regalo {
+    transform: scale(1.2);
+}
+
+.tarjeta-regalo h3 {
+    color: #e8c77f;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.tarjeta-regalo p {
+    color: #d9d0c0;
+    font-size: 11px;
+    font-weight: 300;
+    margin-bottom: 22px;
+}
+
+.tarjeta-regalo span {
+    color: #e8c77f;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* DESPEDIDA */
+
+.despedida {
+    margin: 55px auto 0;
+    max-width: 650px;
+}
+
+.despedida h3 {
+    color: #e8c77f;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.despedida p {
+    color: #e2d9c9;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    margin-top: 45px;
+    color: #b9a77e;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+
+    .contenedor-regalos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .tarjeta-regalo {
+        min-height: 205px;
+        padding: 20px 10px;
+    }
+
+    .tarjeta-regalo h3 {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .contenedor-regalos {
+        grid-template-columns: 1fr;
+        max-width: 290px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .portada {
+        padding: 35px 18px;
+    }
+
+    .descripcion {
+        font-size: 13px;
+    }
+
+    .etiqueta {
+        letter-spacing: 4px;
+    }
+
+    .encabezado-regalos h2 {
+        font-size: 39px;
+    }
+
+    .despedida h3 {
+        font-size: 23px;
+    }
+
+}

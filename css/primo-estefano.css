@@ -1,0 +1,321 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080d19;
+    color: #f8e8bd;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ESCENA DEL REGALO */
+
+.escena {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.contenedor-imagen {
+    width: min(95vw, 1000px);
+    position: relative;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 25px rgba(45, 115, 255, 0.35),
+        0 0 55px rgba(255, 190, 50, 0.15);
+}
+
+.imagen-regalo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+}
+
+/* BOTÓN ABRIR REGALO */
+
+.abrir-regalo {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    transform: translateX(-50%);
+
+    width: min(280px, 80%);
+    padding: 16px 20px;
+
+    border: 2px solid #ffdc78;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #ffca28,
+        #f08a00,
+        #d94a00
+    );
+
+    color: #ffffff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 3vw, 23px);
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    z-index: 10;
+
+    box-shadow:
+        0 0 15px rgba(255, 190, 40, 0.6),
+        0 0 30px rgba(255, 100, 20, 0.35);
+
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+    animation: brilloBoton 2s infinite alternate;
+    transition: transform 0.3s ease;
+}
+
+.abrir-regalo:hover {
+    transform: translateX(-50%) scale(1.06);
+}
+
+.abrir-regalo:disabled {
+    cursor: default;
+}
+
+@keyframes brilloBoton {
+    from {
+        box-shadow:
+            0 0 10px rgba(255, 190, 40, 0.4),
+            0 0 20px rgba(255, 100, 20, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 25px rgba(255, 190, 40, 0.9),
+            0 0 40px rgba(255, 100, 20, 0.5);
+    }
+}
+
+/* ANIMACIÓN AL ABRIR EL REGALO */
+
+.escena.cerrando {
+    animation: cerrarRegalo 1.2s forwards;
+}
+
+@keyframes cerrarRegalo {
+    to {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+}
+
+/* SECCIÓN DE LA CARTA */
+
+.seccion-carta {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 45px 18px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #17396c,
+            #080d19 75%
+        );
+}
+
+/* PAPEL DE LA CARTA */
+
+.papel {
+    width: min(720px, 100%);
+    padding: 40px 35px;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf5,
+        #e8edf7
+    );
+
+    color: #26364c;
+
+    border: 5px double #d5ad52;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 30px rgba(65, 140, 255, 0.2),
+        0 15px 45px rgba(0, 0, 0, 0.4);
+
+    animation: aparecerCarta 1.5s ease;
+}
+
+/* TÍTULO */
+
+.papel h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 42px);
+    text-align: center;
+
+    color: #174b91;
+
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* TEXTO */
+
+.contenido-carta {
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.contenido-carta p {
+    margin-bottom: 20px;
+}
+
+.contenido-carta strong {
+    color: #174b91;
+}
+
+/* FIRMA */
+
+.firma {
+    margin-top: 35px;
+    text-align: center;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+
+    color: #174b91;
+    letter-spacing: 1px;
+}
+
+/* MENSAJE FINAL */
+
+.final {
+    margin-top: 25px;
+    text-align: center;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 5vw, 35px);
+    font-weight: 700;
+
+    color: #c28c22;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 12px rgba(255, 210, 100, 0.4);
+
+    animation: latido 2s infinite;
+}
+
+/* ANIMACIONES DE LA CARTA */
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* LLUVIA DE FUEGO 🔥 */
+
+#fuego {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.llama {
+    position: absolute;
+    top: -40px;
+    color: #ff8c00;
+    opacity: 0.9;
+
+    text-shadow:
+        0 0 5px #ffcc00,
+        0 0 12px #ff6600,
+        0 0 22px #ff2200;
+
+    animation: caerFuego linear infinite;
+}
+
+@keyframes caerFuego {
+    0% {
+        transform: translateY(-40px) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .escena {
+        padding: 10px;
+    }
+
+    .contenedor-imagen {
+        width: 100%;
+    }
+
+    .abrir-regalo {
+        padding: 12px 10px;
+        letter-spacing: 1px;
+    }
+
+    .papel {
+        padding: 30px 20px;
+    }
+
+    .contenido-carta {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}

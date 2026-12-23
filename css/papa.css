@@ -1,0 +1,210 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080d19;
+    color: #f8e8bd;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* ESCENA DEL REGALO */
+.escena {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    gap: 25px;
+    animation: aparecer 1.5s ease;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.escena.cerrando {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.contenedor-imagen {
+    width: min(90vw, 650px);
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 45px rgba(218, 165, 32, .25);
+}
+
+.imagen-regalo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* DESTELLOS DORADOS */
+.contenedor-imagen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(255,215,100,.35), transparent 3%),
+        radial-gradient(circle at 85% 35%, rgba(255,215,100,.3), transparent 4%),
+        radial-gradient(circle at 65% 80%, rgba(255,215,100,.3), transparent 3%);
+    animation: destellos 3s ease-in-out infinite alternate;
+}
+
+@keyframes destellos {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+
+/* BOTÓN */
+.abrir-regalo {
+    padding: 17px 35px;
+    border: 2px solid #e8c66a;
+    border-radius: 50px;
+   background: linear-gradient(135deg, #17649a, #102b55, #07152c);
+    color: #ffe7a3;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(218, 165, 32, .45);
+    transition: .3s;
+}
+
+.abrir-regalo:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px rgba(255, 215, 100, .8);
+}
+
+/* CARTA */
+#seccionCarta {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 18px;
+    animation: aparecerCarta 1.8s ease both;
+}
+
+.carta {
+    width: min(100%, 750px);
+    padding: 40px 30px;
+    border: 1px solid #b99745;
+    border-radius: 15px;
+   background: linear-gradient(135deg, #17649a, #102b55, #07152c);
+    box-shadow: 0 0 40px rgba(218, 165, 32, .15);
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.carta h1 {
+    text-align: center;
+    color: #eac66d;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.carta p {
+    margin-bottom: 18px;
+}
+
+
+.firma {
+    margin-top: 35px;
+    text-align: center;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 700;
+
+    color: #e8c76a;
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 8px rgba(255, 215, 100, 0.7),
+        0 0 18px rgba(255, 190, 50, 0.5);
+
+    animation: latidoPapa 1.8s infinite ease-in-out;
+}
+
+@keyframes latidoPapa {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 8px rgba(255, 215, 100, 0.7);
+    }
+
+    50% {
+        transform: scale(1.09);
+        text-shadow:
+            0 0 15px rgba(255, 215, 100, 1),
+            0 0 30px rgba(80, 190, 255, 0.8);
+    }
+}
+
+
+/* NIEVE */
+#nieve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.copo {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: .8;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* APARICIONES */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .carta {
+        padding: 28px 20px;
+        font-size: 16px;
+    }
+
+    .carta h1 {
+        font-size: 25px;
+    }
+}

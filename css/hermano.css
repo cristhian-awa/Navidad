@@ -1,0 +1,287 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #1c3970 0%, #101c3c 45%, #080e20 100%);
+    color: #f5f1dc;
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ESCENA DEL REGALO */
+
+.escena {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 30px 15px;
+    animation: aparecer 1.5s ease;
+    transition: opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease;
+}
+
+.escena.cerrando {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.titulo {
+    text-align: center;
+    line-height: 1.8;
+}
+
+.titulo p,
+.titulo span {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #b8dfff;
+    letter-spacing: 1px;
+}
+
+.titulo h1 {
+    font-family: 'Press Start 2P', monospace;
+    color: #ffe28a;
+    font-size: clamp(24px, 5vw, 38px);
+    text-shadow:
+        3px 3px 0 #79501c,
+        0 0 20px rgba(255, 214, 100, .5);
+    margin: 8px 0;
+}
+
+/* IMAGEN */
+
+.contenedor-imagen {
+    width: min(92vw, 760px);
+    border: 5px solid #d4ad56;
+    outline: 4px solid #543b25;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow:
+        0 0 25px rgba(83, 172, 255, .35),
+        0 15px 35px rgba(0, 0, 0, .5);
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.imagen-regalo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* BOTÓN PIXELADO */
+
+.abrir-regalo {
+    padding: 18px 28px;
+    border: 4px solid #e7c66c;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #3e9b56, #206638);
+    color: #fff6cf;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    cursor: pointer;
+    box-shadow:
+        0 6px 0 #123d26,
+        0 0 20px rgba(100, 220, 130, .35);
+    transition: .25s;
+}
+
+.abrir-regalo:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.2);
+    box-shadow:
+        0 10px 0 #123d26,
+        0 0 30px rgba(100, 220, 130, .6);
+}
+
+.abrir-regalo:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #123d26;
+}
+
+.indicacion {
+    color: #c8d9f4;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* CARTA TIPO LIBRO */
+
+#seccionCarta {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 15px;
+}
+
+#seccionCarta.mostrar {
+    display: flex;
+    animation: aparecerCarta 1.5s ease both;
+}
+
+.libro {
+    width: min(100%, 780px);
+    padding: 38px;
+    color: #f8efd5;
+    background:
+        linear-gradient(135deg, #283f65, #192c4b 55%, #13213a);
+    border: 5px solid #a77b3d;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 0 0 5px rgba(230, 196, 120, .12),
+        0 0 35px rgba(70, 151, 235, .25),
+        0 20px 45px rgba(0, 0, 0, .45);
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.libro h1 {
+    color: #ffe49b;
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 28px;
+}
+
+.libro p {
+    margin-bottom: 18px;
+}
+
+.libro h2 {
+    text-align: center;
+    color: #ffe49b;
+    margin-top: 30px;
+    font-size: 22px;
+}
+
+.firma {
+    text-align: center;
+    margin-top: 25px;
+    font-weight: 800;
+    color: #d9eaff;
+    font-size: 19px;
+}
+
+.final {
+    margin-top: 35px;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(12px, 2.5vw, 17px);
+    line-height: 2;
+    color: #ffe28a;
+    text-shadow:
+        0 0 8px rgba(255, 220, 120, .8),
+        0 0 20px rgba(255, 180, 50, .6);
+    animation: latidoMinecraft 1.8s ease-in-out infinite;
+}
+
+/* NIEVE CUADRADA */
+
+#nieve {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.copo {
+    position: absolute;
+    top: -20px;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(180, 220, 255, .8);
+    opacity: .8;
+    animation: caer linear infinite;
+}
+
+/* ANIMACIONES */
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(180deg);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes latidoMinecraft {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 8px rgba(255, 220, 120, .8);
+    }
+    50% {
+        transform: scale(1.06);
+        text-shadow:
+            0 0 15px rgba(255, 220, 120, 1),
+            0 0 30px rgba(100, 190, 255, .8);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .titulo p,
+    .titulo span {
+        font-size: 8px;
+    }
+
+    .abrir-regalo {
+        font-size: 9px;
+        padding: 15px 18px;
+    }
+
+    .libro {
+        padding: 27px 20px;
+        font-size: 15px;
+    }
+
+    .libro h1 {
+        font-size: 22px;
+    }
+
+    .libro h2 {
+        font-size: 19px;
+    }
+
+}
